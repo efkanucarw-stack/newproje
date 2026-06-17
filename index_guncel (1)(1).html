@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetTarih - Sınav Hazirlik Soru Bankası</title>
+    <meta name="theme-color" content="#2c3e50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>
+        /* CSS Değişkenleri ile Dinamik Tema Altyapısı */
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --primary-color: #2c3e50;
+            --secondary-color: #16a085;
+            --border-color: #eef2f3;
+            --story-border: #d35400;
+            --ad-bg: #eceff1;
+            --ad-text: #90a4ae;
+            --text-muted: #7f8c8d;
+            --progress-bg: #e0e0e0;
+            --countdown-box-bg: #f1f2f6;
+            --stats-box-bg: #fdfefe;
+            --advice-bg: #fcf3cf;
+            --advice-text: #b7950b;
+            --nav-bg: #ffffff;
+            --nav-active: #16a085;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --primary-color: #2c3e50;
+            --secondary-color: #1abc9c;
+            --border-color: #2d3748;
+            --story-border: #e67e22;
+            --ad-bg: #263238;
+            --ad-text: #78909c;
+            --text-muted: #a0aec0;
+            --progress-bg: #333333;
+            --countdown-box-bg: #2d3748;
+            --stats-box-bg: #252525;
+            --advice-bg: #2c3e50;
+            --advice-text: #1abc9c;
+            --nav-bg: #1e1e1e;
+            --nav-active: #1abc9c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 140px; 
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+        }
+
+        .header-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        header h1 {
+            font-size: 22px;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+
+        header p {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            outline: none;
+        }
+
+        .theme-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .app-page {
+            display: none;
+        }
+
+        .app-page.active-page {
+            display: block;
+        }
+
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .badge-layout {
+            display: flex;
+            align-items: center;
+        }
+
+        .badge-icon {
+            font-size: 35px;
+            margin-right: 15px;
+        }
+
+        .badge-info {
+            flex: 1;
+        }
+
+        .badge-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--secondary-color);
+        }
+
+        .badge-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .stats-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stats-box {
+            background: var(--stats-box-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stats-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--text-color);
+            display: block;
+        }
+
+        .stats-label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .stats-advice-box {
+            background: var(--advice-bg);
+            color: var(--advice-text);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1.4;
+        }
+
+        .countdown-card {
+            text-align: center;
+        }
+
+        .countdown-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .countdown-box {
+            background: var(--countdown-box-bg);
+            padding: 8px 12px;
+            border-radius: 8px;
+            min-width: 60px;
+        }
+
+        .countdown-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .story-nav {
+            display: flex;
+            overflow-x: auto;
+            background: var(--card-bg);
+            padding: 15px 10px;
+            border-radius: 166px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; 
+        }
+
+        .story-nav::-webkit-scrollbar {
+            display: none; 
+        }
+
+        .story-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 10px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            outline: none;
+            flex-shrink: 0;
+        }
+
+        .story-circle {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: 3px solid var(--story-border); 
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 15px;
+            color: var(--text-color);
+            box-shadow: inset 0 0 0 3px var(--card-bg); 
+        }
+
+        .story-label {
+            font-size: 12px;
+            margin-top: 6px;
+            font-weight: bold;
+            color: var(--text-muted);
+        }
+
+        .story-item.active .story-circle {
+            border-color: var(--secondary-color);
+            background: var(--secondary-color);
+            color: #ffffff;
+            box-shadow: inset 0 0 0 0px #fff;
+        }
+
+        .story-item.active .story-label {
+            color: var(--secondary-color);
+        }
+
+        .content-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            min-height: 300px;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .unit-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .unit-card h3 {
+            font-size: 15px;
+            color: var(--text-color);
+            margin-bottom: 6px;
+        }
+
+        .unit-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .progress-container {
+            background-color: var(--progress-bg);
+            border-radius: 4px;
+            height: 6px;
+            width: 100%;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: var(--secondary-color);
+            height: 100%;
+            width: 0%; 
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: right;
+            margin-top: 4px;
+        }
+
+        .back-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .placeholder-box {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+
+        .placeholder-box span {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .minimal-contact {
+            text-align: center;
+            padding: 15px 10px;
+            margin-top: 15px;
+        }
+
+        .minimal-contact p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .contact-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .minimal-contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+            text-decoration: none;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .minimal-contact-btn:hover {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+        }
+
+        .legal-links-container {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legal-link {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--text-muted);
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .legal-link:hover {
+            color: var(--secondary-color);
+            border-bottom-color: var(--secondary-color);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 14px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 75vh;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--card-bg);
+            z-index: 2;
+        }
+
+        .modal-header h3 {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-muted);
+            cursor: pointer;
+            line-height: 1;
+            outline: none;
+        }
+
+        .modal-body {
+            padding: 20px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .modal-body p {
+            margin-bottom: 12px;
+        }
+
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .mood-btn {
+            background: var(--stats-box-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 12px 6px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            outline: none;
+        }
+
+        .mood-btn:active {
+            transform: scale(0.95);
+        }
+
+        .mood-btn.active-mood {
+            border-color: var(--secondary-color);
+            background-color: var(--advice-bg);
+            color: var(--advice-text);
+        }
+
+        .mood-response-box {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            border-left: 4px solid var(--secondary-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 50px; 
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: var(--nav-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 9998;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            flex: 1;
+            height: 100%;
+        }
+
+        .nav-link span.nav-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .nav-link.active-nav {
+            color: var(--nav-active);
+        }
+
+        .admob-banner-space {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50px; 
+            background-color: var(--ad-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .admob-placeholder-text {
+            font-size: 11px;
+            color: var(--ad-text);
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .cookie-consent-banner {
+            display: none;
+            position: fixed;
+            bottom: 120px;
+            left: 15px;
+            right: 15px;
+            max-width: 770px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--secondary-color);
+            padding: 12px 16px;
+            border-radius: 12px;
+            z-index: 9999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .cookie-banner-text {
+            font-size: 12px;
+            color: var(--text-color);
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .cookie-banner-btn {
+            background: var(--secondary-color);
+            color: #ffffff;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="header-logo-area">
+                <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
+                    <rect width="100" height="100" rx="24" fill="#2c3e50"/>
+                    <rect x="6" y="6" width="88" height="88" rx="18" fill="#16a085" opacity="0.95"/>
+                    <path d="M32 28H68M36 23H64M32 72H68M28 77H72" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M38 28V72" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M62 28V72" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M38 38L62 62" stroke="#e67e22" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M52 52L74 30M74 30H60M74 30V44" stroke="#f1c40f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="38" cy="38" r="3.5" fill="#ffffff"/>
+                    <circle cx="62" cy="62" r="3.5" fill="#ffffff"/>
+                    <circle cx="74" cy="30" r="4.5" fill="#f1c40f"/>
+                </svg>
+                <div>
+                    <h1>NetTarih</h1>
+                    <p>Net Arttıran Sınav Odaklı Soru Bankası</p>
+                </div>
+            </div>
+            <button class="theme-toggle-btn" id="theme-btn" onclick="toggleDarkMode()">🌙 Gece Modu</button>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div id="page-home" class="app-page active-page">
+            <div class="dashboard-card countdown-card">
+                <div class="countdown-title" id="countdown-exam-title">TYT GERİ SAYIM SAYACI</div>
+                <div class="countdown-container" id="countdown-timer-box"></div>
+            </div>
+
+            <nav class="story-nav">
+                <button class="story-item active" id="story-TYT" onclick="switchExam('TYT')">
+                    <div class="story-circle">TYT</div>
+                    <div class="story-label">YKS TYT</div>
+                </button>
+                <button class="story-item" id="story-AYT" onclick="switchExam('AYT')">
+                    <div class="story-circle">AYT</div>
+                    <div class="story-label">YKS AYT</div>
+                </button>
+                <button class="story-item" id="story-KPSS" onclick="switchExam('KPSS')">
+                    <div class="story-circle">KPSS</div>
+                    <div class="story-label">Genel Kültür</div>
+                </button>
+                <button class="story-item" id="story-LGS" onclick="switchExam('LGS')">
+                    <div class="story-circle">LGS</div>
+                    <div class="story-label">İnkılap T.</div>
+                </button>
+                <button class="story-item" id="story-MSU" onclick="switchExam('MSU')">
+                    <div class="story-circle">MSÜ</div>
+                    <div class="story-label">Askeri Üni.</div>
+                </button>
+            </nav>
+
+            <main class="content-section" id="main-content"></main>
+
+            <div class="minimal-contact">
+                <p>Bir hata mı gördün ya da bir önerin mi var?</p>
+                <div class="contact-btn-group">
+                    <a href="mailto:destek@nettarih.com" class="minimal-contact-btn">
+                        <span>✉️</span> Bize Geri Bildirim Gönder
+                    </a>
+                    <button onclick="shareApp()" class="minimal-contact-btn">
+                        <span>🔗</span> Uygulamayı Paylaş
+                    </button>
+                </div>
+                <div class="legal-links-container">
+                    <span class="legal-link" onclick="toggleKvkkModal(true)">KVKK Aydınlatma Metni</span>
+                    <span style="color: var(--text-muted); font-size: 11px;">|</span>
+                    <span class="legal-link" onclick="toggleCerezModal(true)">Çerez Politikası</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-profile" class="app-page">
+            <div class="dashboard-card badge-layout">
+                <div class="badge-icon">🎯</div>
+                <div class="badge-info">
+                    <div class="badge-title" id="user-badge-title">Tarih Çırağı (Seviye 1)</div>
+                    <div class="badge-meta" id="user-badge-meta">Toplam Puan: 0 TP | Bir sonraki rütbeye son 200 TP!</div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="stats-title">📊 Net Röntgeni (İstatistiklerin)</div>
+                <div class="stats-grid">
+                    <div class="stats-box">
+                        <span class="stats-value" id="stat-solved">0</span>
+                        <span class="stats-label">Çözülen Soru</span>
+                    </div>
+                    <div class="stats-box">
+                        <span class="stats-value" id="stat-accuracy">%0</span>
+                        <span class="stats-label">Doğruluk Oranı</span>
+                    </div>
+                    <div class="stats-box">
+                        <span class="stats-value" id="stat-streak">0 Gün</span>
+                        <span class="stats-label">Çalışma Serisi</span>
+                    </div>
+                </div>
+                <div class="stats-advice-box">
+                    <span>💡</span>
+                    <span id="stats-advice-text">Henüz soru çözülmedi. İlk testini bitirerek röntgen analizini başlat!</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-motivation" class="app-page">
+            <div class="dashboard-card">
+                <div class="stats-title">🧘 Zihin Duvarı</div>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">
+                    Sınav stresi en büyük rakibin. Şu an nasıl hissettiğini seç, zihnini rahatlatalım:
+                </p>
+                <div class="mood-grid">
+                    <button class="mood-btn" id="mood-focused" onclick="selectMood('focused')"><span style="font-size: 22px;">🎯</span><span style="font-size: 11px; font-weight: bold;">Odaklı</span></button>
+                    <button class="mood-btn" id="mood-stressed" onclick="selectMood('stressed')"><span style="font-size: 22px;">🤯</span><span style="font-size: 11px; font-weight: bold;">Stresli</span></button>
+                    <button class="mood-btn" id="mood-tired" onclick="selectMood('tired')"><span style="font-size: 22px;">🥱</span><span style="font-size: 11px; font-weight: bold;">Yorgun</span></button>
+                    <button class="mood-btn" id="mood-anxious" onclick="selectMood('anxious')"><span style="font-size: 22px;">😰</span><span style="font-size: 11px; font-weight: bold;">Kaygılı</span></button>
+                    <button class="mood-btn" id="mood-unmotivated" onclick="selectMood('unmotivated')"><span style="font-size: 22px;">📉</span><span style="font-size: 11px; font-weight: bold;">İsteksiz</span></button>
+                    <button class="mood-btn" id="mood-hopeless" onclick="selectMood('hopeless')"><span style="font-size: 22px;">🥀</span><span style="font-size: 11px; font-weight: bold;">Umutsuz</span></button>
+                    <button class="mood-btn" id="mood-distracted" onclick="selectMood('distracted')"><span style="font-size: 22px;">🪰</span><span style="font-size: 11px; font-weight: bold;">Dağınık</span></button>
+                    <button class="mood-btn" id="mood-ambitious" onclick="selectMood('ambitious')"><span style="font-size: 22px;">🔥</span><span style="font-size: 11px; font-weight: bold;">Hırslı</span></button>
+                    <button class="mood-btn" id="mood-bored" onclick="selectMood('bored')"><span style="font-size: 22px;">⏰</span><span style="font-size: 11px; font-weight: bold;">Sıkılmış</span></button>
+                </div>
+                <div class="mood-response-box" id="mood-response"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="kvkk-modal" class="modal-overlay" onclick="toggleKvkkModal(false)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>KVKK Aydınlatma Metni</h3>
+                <button class="modal-close" onclick="toggleKvkkModal(false)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>NetTarih Kişisel Verilerin Korunması Aydınlatma Metni</strong></p>
+                <p>Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, NetTarih mobil uygulaması kullanıcılarının kişisel verilerinin işlenme esaslarını belirlemek amacıyla hazırlanmıştır.</p>
+                <p><strong>1. Veri Sorumlusu</strong><br>NetTarih uygulama yönetimi olarak, kullanıcılarımızın dijital gizliliğine và veri güvenliğine en üst düzeyde önem veriyoruz.</p>
+                <p><strong>2. İşlenen Veriler ve Amaçları</strong><br>Uygulamamız şu an için tamamen sunucusuz çalışmakta olup, cihazınızda saklanan tema tercihi (Gece/Gündüz modu) dışında hiçbir kişisel veri (isim, e-posta vb.) toplamamakta ve kaydetmemektedir.</p>
+                <p><strong>3. Verilerin Aktarılması</strong><br>Uygulama içinde toplanan kullanıcı tercihleri veya yerel veriler kesinlikle üçüncü taraf şahıslara veya kurumlara satılmamakta ve aktarılmamaktadır.</p>
+                <p><strong>4. Haklarınız</strong><br>KVKK'nın 11. maddesi kapsamında, dilediğiniz zaman destek@nettarih.com adresi üzerinden bizimle iletişime geçerek verilerinizin durumu hakkında bilgi alabilir veya silinmesini talep edebilirsiniz.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="cerez-modal" class="modal-overlay" onclick="toggleCerezModal(false)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Çerez Politikası</h3>
+                <button class="modal-close" onclick="toggleCerezModal(false)">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>NetTarih Çerez Politikası Bilgilendirmesi</strong></p>
+                <p>NetTarih olarak, uygulamamızın temel işlevlerini yerine getirebilmesi ve kullanıcı deneyiminizi en üst seviyeye çıkarabilmek için asgari düzeyde çerez ve yerel depolama (Local Storage) teknolojilerini kullanıyoruz.</p>
+                <p><strong>1. Çerez ve Yerel Depolama Kullanım Amaçları</strong><br>• <strong>Tema Tercihi:</strong> Seçtiğiniz Gece/Gündüz modu tercihini cihazınızda hatırlamak amacıyla yerel depolama kullanılır.<br>• <strong>Uygulama Performansı:</strong> Seçtiğiniz aktif sınav türünü hafızada tutarak hızlı geçiş yapmanızı sağlar.</p>
+                <p><strong>2. Üçüncü Taraf Çerezleri (Google AdMob)</strong><br>Uygulama içerisinde alt kısımda yer alan reklam alanında Google AdMob servisleri kullanılmaktadır. Google, ilgi alanlarına göre özelleştirilmiş reklamlar sunabilmek adına anonim tanımlayıcılar ve çerezler kullanabilir.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="cookie-consent-banner" class="cookie-consent-banner">
+        <div class="cookie-banner-text">
+            Uygulamamızda, tema tercihinizi hatırlamak ve size uygun reklamlar sunabilmek adına asgari düzeyde çerezler kullanılmaktadır.
+        </div>
+        <button onclick="acceptCookies()" class="cookie-banner-btn">Anladım</button>
+    </div>
+
+    <div class="bottom-nav">
+        <button class="nav-link active-nav" id="nav-home" onclick="navigateTo('home')">
+            <span class="nav-icon">📚</span>
+            <span>Konular</span>
+        </button>
+        <button class="nav-link" id="nav-motivation" onclick="navigateTo('motivation')">
+            <span class="nav-icon">🧘</span>
+            <span>Motivasyon</span>
+        </button>
+        <button class="nav-link" id="nav-profile" onclick="navigateTo('profile')">
+            <span class="nav-icon">📊</span>
+            <span>Röntgen</span>
+        </button>
+    </div>
+
+    <div class="admob-banner-space">
+        <div class="admob-placeholder-text">GOOGLE ADMOB BANNER REKLAM ALANI</div>
+    </div>
+
+    <script>
+        /* Küresel Kullanıcı İstatistikleri & TP Değişkenleri */
+        var userTotalTp = 0;
+        var userTotalSolved = 0;
+        var userTotalCorrect = 0;
+
+        /* Aktif Test Yönetim Değişkenleri */
+        var activeQuizQuestions = [];
+        var currentQuestionIndex = 0;
+        var quizCorrectCount = 0;
+        var quizWrongCount = 0;
+        var quizSkippedCount = 0;
+        var quizStartTime = 0;
+
+        var examData = {
+            'TYT': [
+                { id: "TYT_1", name: "Tarih ve Zaman", progress: 0 },
+                { id: "TYT_2", name: "İnsanlığın İlk Dönemleri", progress: 0 },
+                { id: "TYT_3", name: "Ortaçağ’da Dünya", progress: 0 },
+                { id: "TYT_4", name: "İlk ve Orta Çağlarda Türk Dünyası", progress: 0 },
+                { id: "TYT_5", name: "İslam Medeniyetinin Doğuşu", progress: 0 },
+                { id: "TYT_6", name: "İlk Türk İslam Devletleri", progress: 0 },
+                { id: "TYT_7", name: "Yerleşme ve Devletleşme Sürecinde Selçuklu Türkiyesi", progress: 0 },
+                { id: "TYT_8", name: "Beylikten Devlete Osmanlı Siyaseti (1300-1453)", progress: 0 },
+                { id: "TYT_9", name: "Dünya Gücü Osmanlı Devleti (1453-1600)", progress: 0 },
+                { id: "TYT_10", name: "Yeni Çağ Avrupa Tarihi", progress: 0 },
+                { id: "TYT_11", name: "Yakın Çağ Avrupa Tarihi", progress: 0 },
+                { id: "TYT_12", name: "Osmanlı Devletinde Arayış Yılları", progress: 0 },
+                { id: "TYT_13", name: "18. Yüzyılda Değişim ve Diplomasi", progress: 0 },
+                { id: "TYT_14", name: "En Uzun Yüzyıl", progress: 0 },
+                { id: "Osmanlı Kültür ve Medeniyeti", name: "Osmanlı Kültür ve Medeniyeti", progress: 0 },
+                { id: "TYT_16", name: "20. Yüzyılda Osmanlı Devleti", progress: 0 },
+                { id: "TYT_17", name: "I. Dünya Savaşı", progress: 0 },
+                { id: "TYT_18", name: "Mondros Ateşkesi, İşgaller ve Cemiyetler", progress: 0 },
+                { id: "TYT_19", name: "Kurtuluş Savaşına Hazirlik Dönemi", progress: 0 },
+                { id: "TYT_20", name: "I. TBMM Dönemi", progress: 0 },
+                { id: "TYT_21", name: "Kurtuluş Savaşı ve Antlaşmalar", progress: 0 },
+                { id: "TYT_22", name: "II. TBMM Dönemi ve Çok Partili Hayata Geçiş", progress: 0 },
+                { id: "TYT_23", name: "Türk İnkılabı", progress: 0 },
+                { id: "TYT_24", name: "Atatürk İlkeleri", progress: 0 },
+                { id: "TYT_25", name: "Atatürk Dönemi Türk Dış Politikası", progress: 0 }
+            ],
+            'AYT': [
+                { id: "AYT_1", name: "Tarih ve Zaman", progress: 0 },
+                { id: "AYT_2", name: "İnsanlığın İlk Dönemleri", progress: 0 },
+                { id: "AYT_3", name: "Orta Çağ’da Dünya", progress: 0 },
+                { id: "AYT_4", name: "İlk ve Orta Çağlarda Türk Dünyası", progress: 0 },
+                { id: "AYT_5", name: "İslam Medeniyetinin Doğuşu", progress: 0 },
+                { id: "AYT_6", name: "Türklerin İslamiyet’i Kabulü ve İlk Türk İslam Devletleri", progress: 0 },
+                { id: "AYT_7", name: "Yerleşme ve Devletleşme Sürecinde Selçuklu Türkiyesi", progress: 0 },
+                { id: "AYT_8", name: "Beylikten Devlete Osmanlı Siyaseti", progress: 0 },
+                { id: "AYT_9", name: "Devletleşme Sürecinde Savaşçılar ve Askerler", progress: 0 },
+                { id: "AYT_10", name: "Beylikten Devlete Osmanlı Medeniyeti", progress: 0 },
+                { id: "AYT_11", name: "Dünya Gücü Osmanlı", progress: 0 },
+                { id: "AYT_12", name: "Sultan ve Osmanlı Merkez Teşkilatı", progress: 0 },
+                { id: "AYT_13", name: "Klasik Çağda Osmanlı Toplum Düzeni", progress: 0 },
+                { id: "AYT_14", name: "Değişen Dünya Dengeleri Karşısında Osmanlı Siyaseti", progress: 0 },
+                { id: "AYT_15", name: "Değişim Çağında Avrupa ve Osmanlı", progress: 0 },
+                { id: "AYT_16", name: "Uluslararası İlişkilerde Denge Stratejisi (1774-1914)", progress: 0 },
+                { id: "AYT_17", name: "Devrimler Çağında Değişen Devlet-Toplum İlişkileri", progress: 0 },
+                { id: "AYT_18", name: "Sermaye ve Emek", progress: 0 },
+                { id: "AYT_19", name: "XIX. ve XX. Yüzyılda Değişen Gündelik Hayat", progress: 0 },
+                { id: "AYT_20", name: "XX. Yüzyıl Başlarında Osmanlı Devleti ve Dünya", progress: 0 },
+                { id: "AYT_21", name: "Milli Mücadele", progress: 0 },
+                { id: "AYT_22", name: "Atatürkçülük ve Türk İnkılabı", progress: 0 },
+                { id: "AYT_23", name: "İki Savaş Arasındaki Dönemde Türkiye ve Dünya", progress: 0 },
+                { id: "AYT_24", name: "II. Dünya Savaşı Sürecinde Türkiye ve Dünya", progress: 0 },
+                { id: "AYT_25", name: "II. Dünya Savaşı Sonrasında Türkiye ve Dünya", progress: 0 },
+                { id: "AYT_26", name: "Toplumsal Devrim Çağında Dünya ve Türkiye", progress: 0 },
+                { id: "AYT_27", name: "XXI. Yüzyılın Eşiğinde Türkiye ve Dünya", progress: 0 }
+            ],
+            'KPSS': [
+                { id: "KPSS_1", name: "İslamiyet Öncesi Türk Tarihi", progress: 0 },
+                { id: "KPSS_2", name: "İlk Türk - İslam Devletleri ve Beylikleri", progress: 0 },
+                { id: "KPSS_3", name: "Osmanlı Devleti Kuruluş ve Yükselme Dönemleri", progress: 0 },
+                { id: "KPSS_4", name: "Osmanlı Devleti’nde Kültür ve Uygarlık", progress: 0 },
+                { id: "KPSS_5", name: "XVII. Yüzyılda Osmanlı Devleti (Duraklama Dönemi)", progress: 0 },
+                { id: "KPSS_6", name: "XVIII. Yüzyılda Osmanlı Devleti (Gerileme Dönemi)", progress: 0 },
+                { id: "KPSS_7", name: "XIX. Yüzyılda Osmanlı Devleti (Dağılma Dönemi)", progress: 0 },
+                { id: "KPSS_8", name: "XX. Yüzyılda Osmanlı Devleti", progress: 0 },
+                { id: "KPSS_9", name: "Kurtuluş Savaşı Hazirlik Dönemi", progress: 0 },
+                { id: "KPSS_10", name: "I. TBMM Dönemi", progress: 0 },
+                { id: "KPSS_11", name: "Kurtuluş Savaşı Muharebeler Dönemi", progress: 0 },
+                { id: "KPSS_12", name: "Atatürk İnkılapları", progress: 0 },
+                { id: "KPSS_13", name: "Atatürk İlkeleri", progress: 0 },
+                { id: "KPSS_14", name: "Partiler ve Partileşme Dönemi (İç Politika)", progress: 0 },
+                { id: "KPSS_15", name: "Atatürk Dönemi Türk Dış Politikası", progress: 0 },
+                { id: "KPSS_16", name: "Atatürk Sonrası Dönem", progress: 0 },
+                { id: "KPSS_17", name: "Atatürk’ün Hayatı ve Kişiliği", progress: 0 }
+            ],
+            'LGS': [
+                { id: "LGS_1", name: "1. Ünite: Bir Kahraman Doğuyor", progress: 0 },
+                { id: "LGS_2", name: "2. Ünite: Milli Uyanış: Bağımsızlık Yolunda Atılan Adımlar", progress: 0 },
+                { id: "LGS_3", name: "3. Ünite: Ya İstiklal Ya Ölüm!", progress: 0 },
+                { id: "LGS_4", name: "4. Ünite: Atatürkçülük ve Çağdaşlaşan Türkiye", progress: 0 },
+                { id: "LGS_5", name: "5. Ünite: Demokratikleşme Çabaları", progress: 0 },
+                { id: "LGS_6", name: "6. Ünite: Atatürk Dönemi Türk Dış Politikası", progress: 0 },
+                { id: "LGS_7", name: "7. Ünite: Atatürk’ün Vefatı ve Sonrası", progress: 0 }
+            ],
+            'MSU': [
+                { id: "MSU_1", name: "İlk ve Orta Çağlarda Türk Dünyası", progress: 0 },
+                { id: "MSU_2", name: "Türk İslam Devletleri", progress: 0 },
+                { id: "MSU_3", name: "Uluslararası İlişkilerde Denge Stratejisi (1774-1914)", progress: 0 },
+                { id: "MSU_4", name: "20. Yüzyıl Başlarında Osmanlı Devleti ve Dünya", progress: 0 },
+                { id: "MSU_5", name: "Millî Mücadele", progress: 0 },
+                { id: "MSU_6", name: "Atatürkçülük ve Türk İnkılabı", progress: 0 },
+                { id: "MSU_7", name: "Osmanlı Kültür Medeniyeti", progress: 0 }
+            ]
+        };
+
+        var examTargetDates = {
+            'TYT': new Date(2027, 5, 12, 10, 15, 0).getTime(),   
+            'AYT': new Date(2027, 5, 13, 10, 15, 0).getTime(),   
+            'KPSS': new Date(2026, 8, 6, 10, 15, 0).getTime(),    
+            'LGS': new Date(2027, 5, 6, 9, 30, 0).getTime(),     
+            'MSU': new Date(2027, 3, 4, 10, 15, 0).getTime()     
+        };
+
+        var currentExam = 'TYT';
+        var countdownInterval = null;
+
+        function navigateTo(pageId) {
+            document.getElementById('page-home').style.display = 'none';
+            document.getElementById('page-profile').style.display = 'none';
+            document.getElementById('page-motivation').style.display = 'none';
+            
+            document.getElementById('nav-home').classList.remove('active-nav');
+            document.getElementById('nav-profile').classList.remove('active-nav');
+            document.getElementById('nav-motivation').classList.remove('active-nav');
+
+            if(pageId === 'home') {
+                document.getElementById('page-home').style.display = 'block';
+                document.getElementById('nav-home').classList.add('active-nav');
+            } else if(pageId === 'profile') {
+                document.getElementById('page-profile').style.display = 'block';
+                document.getElementById('nav-profile').classList.add('active-nav');
+                updateStatsUI(); 
+            } else if(pageId === 'motivation') {
+                document.getElementById('page-motivation').style.display = 'block';
+                document.getElementById('nav-motivation').classList.add('active-nav');
+            }
+        }
+
+        function toggleDarkMode() {
+            var body = document.body;
+            var btn = document.getElementById("theme-btn");
+            
+            if (body.classList.contains("dark-mode")) {
+                body.classList.remove("dark-mode");
+                btn.innerHTML = "🌙 Gece Modu";
+                localStorage.setItem("theme", "light");
+            } else {
+                body.classList.add("dark-mode");
+                btn.innerHTML = "☀️ Gündüz Modu";
+                localStorage.setItem("theme", "dark");
+            }
+        }
+
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode");
+            document.getElementById("theme-btn").innerHTML = "☀️ Gündüz Modu";
+        }
+
+        function toggleKvkkModal(show) {
+            var modal = document.getElementById('kvkk-modal');
+            modal.style.display = show ? 'flex' : 'none';
+        }
+
+        function toggleCerezModal(show) {
+            var modal = document.getElementById('cerez-modal');
+            modal.style.display = show ? 'flex' : 'none';
+        }
+
+        function checkCookieConsent() {
+            if (!localStorage.getItem('cerez_onaylandi')) {
+                document.getElementById('cookie-consent-banner').style.display = 'flex';
+            }
+        }
+
+        function acceptCookies() {
+            localStorage.setItem('cerez_onaylandi', 'true');
+            document.getElementById('cookie-consent-banner').style.display = 'none';
+        }
+
+        function shareApp() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'NetTarih - Sınav Hazırlık',
+                    text: 'Tarih netlerini uçuran harika bir soru bankası uygulaması buldum, mutlaka göz at!',
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                var dummyElement = document.createElement('input');
+                document.body.appendChild(dummyElement);
+                dummyElement.value = window.location.href;
+                dummyElement.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummyElement);
+                alert("Uygulama bağlantısı panoya kopyalandı! Arkadaşlarına gönderebilirsin.");
+            }
+        }
+
+        function selectMood(moodKey) {
+            var responseBox = document.getElementById("mood-response");
+            var buttons = document.getElementsByClassName('mood-btn');
+            for(var i=0; i<buttons.length; i++) {
+                buttons[i].classList.remove('active-mood');
+            }
+            document.getElementById('mood-' + moodKey).classList.add('active-mood');
+            responseBox.style.display = "block";
+
+            switch(moodKey) {
+                case 'focused':
+                    responseBox.innerHTML = `<strong style="color: #16a085; display:block; margin-bottom:5px;">Muazzam Bir Odaklanma! 🎯</strong>Zihnin şu an tamamen açık ve öğrenmeye hazır. Bu momentumu kaybetmeden hemen en çok çekindiğin zor ünitelerden birine gir ve test çözmeye başla. Rüzgar arkandayken sınırları zorla!`;
+                    break;
+                case 'stressed':
+                    responseBox.innerHTML = `<strong style="color: #e74c3c; display:block; margin-bottom:8px;">Derin Bir Nefes Al... 🤯</strong>Sınav sadece bir basamak, senin hayat boyu biriktireceğin değerlerin tek ölçütü değil. Gel seninle <b>4-4-4 Nefes Egzersizi</b> yapalım:<br><br>⏱️ <b>4 Saniye:</b> Burnundan yavaşça ve derin bir nefes al.<br>⏱️ <b>4 Saniye:</b> Aldığın nefesi içinde sakince tut.<br>⏱️ <b>4 Saniye:</b> Ağzından tüm stresini dışarı üfler gibi yavaşça ver.<br><br>Bunu 3 defa tekrarla. Kalp atışın yavaşladığında buradayım, sakinleşip devam edeceğiz.`;
+                    break;
+                case 'tired':
+                    responseBox.innerHTML = `<strong style="color: #d35400; display:block; margin-bottom:5px;">Vücudunun Sinyallerini Dinle 🥱</strong>Bitkin bir zihinle saatlerce ekrana bakmak netlerini artırmaz, aksine seni yıpratır. Şimdi telefonu masaya bırak. Kendine buz gibi bir su al, camı açıp odayı havalandır veya 15 dakika gözlerini kapatıp dinlen. Unutma; stratejik molalar vermek de doğru çalışmanın bir parçasıdır.`;
+                    break;
+                case 'anxious':
+                    responseBox.innerHTML = `<strong style="color: #9b59b6; display:block; margin-bottom:5px;">Gelecek Kaygısını Sustur 😰</strong>"Ya yapamazsam, ya emeklerim boşa giderse..." Bu düşünceler sadece bugün atacağın adımları prangalar. Sınav gününü kontrol edemezsin ama önündeki sonraki 1 saati kontrol edebilirsin. Kaygıyı bir kenara bırak ve sadece şu anki küçük teste odaklan. Gelecek, bugün yaptıklarının toplamıdır.`;
+                    break;
+                case 'unmotivated':
+                    responseBox.innerHTML = `<strong style="color: #7f8c8d; display:block; margin-bottom:5px;">Disiplin Duygudan Üstündür 📉</strong>İçinden çalışmak gelmesini beklersen o gün hiç gelmeyebilir. Başarılı insanları ayıran şey isteksizken de o masaya oturabilmeleridir. Kendine büyük hedefler koyma; sadece "Şu konudan sadece 5 soru çözeceğim" diyerek başla. Gerisi çorap söküğü gibi gelecek, göreceğiz!`;
+                    break;
+                case 'hopeless':
+                    responseBox.innerHTML = `<strong style="color: #c0392b; display:block; margin-bottom:5px;">Tarih Yenilgilerle Değil, Düştüğü Yerden Kalkanlarla Yazılır 🥀</strong>Netlerin çakılmış veya konular yetişmeyecek gibi hissettiriyor olabilir. Bu yoldan geçen herkes bu çukura düştü. Platonun (duraklama döneminin) hemen arkasında büyük bir yükseliş dönemi saklıdır. Bugün bir soru öğrenmek bile yarınki zaferin temelidir. Kendine inan, biz bu işi bitireceğiz.`;
+                    break;
+                case 'distracted':
+                    responseBox.innerHTML = `<strong style="color: #2980b9; display:block; margin-bottom:5px;">Zihnini Filtrele 🪰</strong>Kafanda bin tane düşünce uçuşuyor veya gözün sürekli sosyal medyaya kayıyor değil mi? Hemen masadaki tüm fazlalıkları kaldır. Telefonu uçak moduna alıp başka bir odaya bırak. Önüne sadece tek bir test al ve 20 dakikalık mini bir Pomodoro başlat. Dikkatini tek bir noktaya hapset.`;
+                    break;
+                case 'ambitious':
+                    responseBox.innerHTML = `<strong style="color: #e67e22; display:block; margin-bottom:5px;">İşte Bu Ateş Seni Kurtaracak! 🔥</strong>İçindeki bu hırsı ve kazanma arzusunu çok iyi yönlendirmen lazım. Şimdi bu yüksek enerjiyi deneme analizlerinde yaptığın en kritik, en çok canını yakan boş ve yanlış soruların üzerine sal. Hırsını stratejiyle birleştirirsen seni kimse durduramaz!`;
+                    break;
+                case 'bored':
+                    responseBox.innerHTML = `<strong style="color: #16a085; display:block; margin-bottom:5px;">Rutin Canını mı Sıkıyor? Monotonluğu Kır ⏰</strong>Aynı tip soruları çözmekten veya sürekli ezber yapmaktan sıkılman çok normal. Çalışma tarzını değiştir: Soruları sanki karşında bir sınıf varmış gibi sesli anlatarak çöz (Aktif Geri Çağırma). Ya da tarih çalışmayı bırakıp tamamen farklı bir dersin testine geçerek zihnini şaşırt!`;
+                    break;
+                default:
+                    responseBox.style.display = "none";
+            }
+        }
+
+        function startCountdown(examKey) {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+
+            var titleElement = document.getElementById("countdown-exam-title");
+            if (titleElement) {
+                titleElement.innerText = examKey + " GERİ SAYIM SAYACI";
+            }
+
+            var targetDate = examTargetDates[examKey];
+            var timerBox = document.getElementById("countdown-timer-box");
+
+            function updateTime() {
+                var now = new Date().getTime();
+                var distance = targetDate - now;
+
+                if (distance < 0) {
+                    timerBox.innerHTML = "<div style='font-size:14px; font-weight:bold; color:#e74c3c; width:100%; text-align:center; padding: 5px;'>Sınav Süresi Doldu veya Tamamlandı!</div>";
+                    clearInterval(countdownInterval);
+                    return;
+                }
+
+                var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                days = days < 10 ? "0" + days : days;
+                hours = hours < 10 ? "0" + hours : hours;
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                timerBox.innerHTML = `
+                    <div class="countdown-box">
+                        <span class="countdown-value">${days}</span>
+                        <span class="countdown-label">Gün</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span class="countdown-value">${hours}</span>
+                        <span class="countdown-label">Saat</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span class="countdown-value">${minutes}</span>
+                        <span class="countdown-label">Dk</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span class="countdown-value">${seconds}</span>
+                        <span class="countdown-label">Sn</span>
+                    </div>
+                `;
+            }
+
+            updateTime();
+            countdownInterval = setInterval(updateTime, 1000);
+        }
+
+        function switchExam(examKey) {
+            currentExam = examKey;
+            var stories = document.getElementsByClassName('story-item');
+            for (var i = 0; i < stories.length; i++) {
+                stories[i].classList.remove('active');
+            }
+            var activeStory = document.getElementById('story-' + examKey);
+            if (activeStory) {
+                activeStory.classList.add('active');
+            }
+            renderUnits(examKey);
+            startCountdown(examKey);
+        }
+
+        function renderUnits(examKey) {
+            var container = document.getElementById("main-content");
+            var units = examData[examKey] || [];
+
+            var html = '<div class="section-title"><span>' + examKey + ' Tarih Konuları</span></div>';
+            html += '<div style="display: block;">';
+
+            for (var i = 0; i < units.length; i++) {
+                var unit = units[i];
+                html += '<div class="unit-card" onclick="openUnit(\'' + unit.id + '\')">';
+                
+                if (unit.progress === 100) {
+                    html += '<h3>🔒🔥 ' + unit.name + ' (Fulleme Kilidi Aktif)</h3>';
+                } else {
+                    html += '<h3>' + unit.name + '</h3>';
+                }
+                
+                if(examKey === 'TYT') {
+                    html += '<div class="unit-meta" style="color: var(--secondary-color); font-weight: bold;">Soru Sayısı: 20 Soru (Güncel)</div>';
+                } else {
+                    html += '<div class="unit-meta">Soru Sayısı: Hazırlanıyor (20 Soru)</div>';
+                }
+
+                html += '<div class="progress-container">';
+                html += '<div class="progress-bar" style="width: ' + unit.progress + '%"></div>';
+                html += '</div>';
+                html += '<div class="progress-text">%' + unit.progress + ' Tamamlandı</div>';
+                html += '</div>';
+            }
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function openUnit(unitId) {
+            var container = document.getElementById("main-content");
+            var selectedUnit = null;
+            var units = examData[currentExam] || [];
+            
+            for (var i = 0; i < units.length; i++) {
+                if (units[i].id === unitId) {
+                    selectedUnit = units[i];
+                    break;
+                }
+            }
+
+            if (!selectedUnit) return;
+
+            if (selectedUnit.progress === 100) {
+                container.innerHTML = `
+                    <div class="section-title">
+                        <span>${selectedUnit.name}</span>
+                        <button class="back-btn" onclick="renderUnits('${currentExam}')">Geri Dön</button>
+                    </div>
+                    <div class="dashboard-card" style="text-align: center; padding: 40px 20px;">
+                        <span style="font-size: 55px; display: block; margin-bottom: 15px;">🔒🔥</span>
+                        <h3 style="color: var(--secondary-color); margin-bottom: 10px; font-size: 18px;">Bu Konuyu Zaten Fulledin!</h3>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 25px; line-height: 1.5;">
+                            Bu testteki tüm soruları dosdoğru cevaplayarak zirveye ulaştın kanka. Kendini durdurma, hemen diğer üniteleri de fethetmeye başla!
+                        </p>
+                        <button class="minimal-contact-btn" style="background-color: var(--secondary-color); color: white; padding: 10px 24px; font-size: 13px; border-radius: 25px;" onclick="renderUnits('${currentExam}')">
+                            🎯 Diğer Konulara Bak
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="section-title">
+                    <span>${selectedUnit.name}</span>
+                    <button class="back-btn" onclick="renderUnits('${currentExam}')">Geri Dön</button>
+                </div>
+                <div class="placeholder-box">
+                    <span>🔄</span>
+                    <p>Sorular yükleniyor, lütfen bekleyin...</p>
+                </div>
+            `;
+            
+            if (currentExam !== 'TYT') {
+                container.innerHTML = `
+                    <div class="section-title">
+                        <span>${selectedUnit.name}</span>
+                        <button class="back-btn" onclick="renderUnits('${currentExam}')">Geri Dön</button>
+                    </div>
+                    <div class="placeholder-box">
+                        <span>📝</span>
+                        <p>Çok Yakında...</p>
+                        <small>Bu konuya ait sorular yakında eklenecektir.</small>
+                    </div>
+                `;
+                return;
+            }
+
+            const sheetId = "10GHDezv1ynOCCHRi0vGksrf7tpW7fWOY8MvdlGsQ9PM";
+            const tsvUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=tsv`;
+
+            fetch(tsvUrl)
+                .then(res => {
+                    if (!res.ok) throw new Error("Ağ hatası oluştu.");
+                    return res.text();
+                })
+                .then(text => {
+                    const rows = text.split(/\r?\n/).map(row => row.split("\t"));
+                    
+                    activeQuizQuestions = [];
+
+                    for (let i = 1; i < rows.length; i++) {
+                        const row = rows[i];
+                        if (!row || row.length < 3) continue;
+
+                        const sheetKonu = row[0] ? row[0].trim() : "";
+                        
+                        if (sheetKonu.toLowerCase() === selectedUnit.name.toLowerCase()) {
+                            const soruMetni = row[1] || "Soru metni boş.";
+                            const optA = row[2] || "";
+                            const optB = row[3] || "";
+                            const optC = row[4] || "";
+                            const optD = row[5] || "";
+                            const optE = row[6] || "";
+                            const dogruHarf = row[7] ? row[7].trim().toUpperCase() : "";
+
+                            const siklarListesi = [
+                                { text: optA, key: "A" },
+                                { text: optB, key: "B" },
+                                { text: optC, key: "C" },
+                                { text: optD, key: "D" },
+                                { text: optE, key: "E" }
+                            ].filter(s => s.text && s.text.trim() !== "");
+
+                            siklarListesi.sort(() => Math.random() - 0.5);
+
+                            const solvedQuestions = getSolvedQuestions(selectedUnit.name);
+                            if(solvedQuestions.includes(soruMetni)){ continue; }
+
+                            activeQuizQuestions.push({
+                                text: soruMetni,
+                                options: siklarListesi,
+                                correctKey: dogruHarf
+                            });
+                        }
+                    }
+
+                    if (activeQuizQuestions.length === 0) {
+                        container.innerHTML = `
+                            <div class="section-title">
+                                <span>${selectedUnit.name}</span>
+                                <button class="back-btn" onclick="renderUnits('${currentExam}')">Geri Dön</button>
+                            </div>
+                            <div class="placeholder-box">
+                                <span>⚠️</span>
+                                <p>Bu konuda soru bulunamadı.</p>
+                                <small>Kısa süre sonra yeni sorular eklenecektir.</small>
+                            </div>
+                        `;
+                    } else {
+                        currentQuestionIndex = 0;
+                        quizCorrectCount = 0;
+                        quizWrongCount = 0;
+                        quizSkippedCount = 0;
+                        quizStartTime = Date.now(); 
+                        renderQuizQuestion(selectedUnit.name);
+                    }
+                })
+                .catch(err => {
+                    container.innerHTML = `
+                        <div class="section-title">
+                            <span>${selectedUnit.name}</span>
+                            <button class="back-btn" onclick="renderUnits('${currentExam}')">Geri Dön</button>
+                        </div>
+                        <div class="placeholder-box" style="color: #e74c3c;">
+                            <span>❌</span>
+                            <p>Bağlantı Hatası!</p>
+                            <small style="display:block; margin-top:10px;">Lütfen internet bağlantınızı kontrol edip tekrar deneyin.</small>
+                        </div>
+                    `;
+                });
+        }
+
+        function renderQuizQuestion(unitName) {
+            var container = document.getElementById("main-content");
+            
+            if (currentQuestionIndex < activeQuizQuestions.length) {
+                let q = activeQuizQuestions[currentQuestionIndex];
+                
+                container.innerHTML = `
+                    <div class="section-title">
+                        <span>Soru ${currentQuestionIndex + 1} / ${activeQuizQuestions.length}</span>
+                        <button class="back-btn" onclick="renderUnits('${currentExam}')">Testi Kapat</button>
+                    </div>
+                    <div class="dashboard-card" style="margin-bottom: 20px; padding: 20px;">
+                        <p style="font-weight: bold; font-size: 15px; margin-bottom: 15px; color: var(--text-color); white-space: pre-line;">
+                            ${q.text}
+                        </p>
+                        <div class="options-group">
+                            ${q.options.map(sik => {
+                                const isCorrect = (sik.key === q.correctKey);
+                                return `
+                                    <button class="quiz-option-btn" 
+                                            data-correct="${isCorrect}"
+                                            style="display: flex; width: 100%; text-align: left; padding: 12px 16px; margin-bottom: 8px; border-radius: 10px; font-size: 13px; font-weight: normal; background-color: var(--stats-box-bg); color: var(--text-color); border: 1px solid var(--border-color); transition: all 0.2s; cursor: pointer; outline: none;" 
+                                            onclick="checkLiveAnswer(this, ${isCorrect}, '${unitName}')">
+                                        ${sik.text}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        
+                        <button class="skip-question-btn" 
+                                style="margin-top: 15px; width: 100%; padding: 10px; border-radius: 10px; background: transparent; border: 1px dashed var(--text-muted); color: var(--text-muted); font-size: 12px; font-weight: bold; cursor: pointer; outline: none; transition: all 0.2s;"
+                                onclick="skipLiveQuestion('${unitName}')">
+                            ⏩ Bu Soruyu Pas Geç
+                        </button>
+                    </div>
+                `;
+            } else {
+                renderQuizSummary(unitName);
+            }
+        }
+
+        function checkLiveAnswer(btn, isCorrect, unitName) {
+            const group = btn.parentElement;
+            const buttons = group.getElementsByClassName('quiz-option-btn');
+            
+            for (let b of buttons) {
+                b.disabled = true;
+                b.style.cursor = "default";
+                if(b !== btn) {
+                    b.style.opacity = "0.5";
+                }
+            }
+            
+            const skipBtn = btn.closest('.dashboard-card').querySelector('.skip-question-btn');
+            if (skipBtn) skipBtn.style.display = 'none';
+
+            userTotalSolved++; 
+
+            if (isCorrect) {
+                saveSolvedQuestion(unitName, activeQuizQuestions[currentQuestionIndex].text);
+                btn.style.backgroundColor = "var(--secondary-color)";
+                btn.style.color = "#ffffff";
+                btn.style.borderColor = "var(--secondary-color)";
+                
+                quizCorrectCount++;
+                userTotalCorrect++;
+                userTotalTp += 25; 
+            } else {
+                btn.style.backgroundColor = "#e74c3c";
+                btn.style.color = "#ffffff";
+                btn.style.borderColor = "#e74c3c";
+                
+                quizWrongCount++;
+
+                for (let b of buttons) {
+                    if (b.getAttribute('data-correct') === 'true') {
+                        b.style.backgroundColor = "var(--secondary-color)";
+                        b.style.color = "#ffffff";
+                        b.style.opacity = "1";
+                    }
+                }
+            }
+            
+            updateStatsUI();
+            
+            setTimeout(() => {
+                currentQuestionIndex++;
+                renderQuizQuestion(unitName);
+            }, 1500);
+        }
+
+        function skipLiveQuestion(unitName) {
+            quizSkippedCount++;
+            currentQuestionIndex++;
+            renderQuizQuestion(unitName);
+        }
+
+        /* DİNAMİK BAŞARI RAPOR MOTORU */
+        function renderQuizSummary(unitName) {
+            var container = document.getElementById("main-content");
+            let xpGained = quizCorrectCount * 25;
+            
+            let elapsedMs = Date.now() - quizStartTime;
+            let totalSeconds = Math.floor(elapsedMs / 1000);
+            let minutes = Math.floor(totalSeconds / 60);
+            let seconds = totalSeconds % 60;
+            let timeString = minutes > 0 ? `${minutes} dakika ${seconds} saniye` : `${seconds} saniye`;
+            
+            let totalQuestions = activeQuizQuestions.length;
+            let successPercent = totalQuestions > 0 ? Math.round((quizCorrectCount / totalQuestions) * 100) : 0;
+            
+            let summaryTitle = "";
+            let summaryDesc = "";
+            let summaryEmoji = "";
+            
+            if (successPercent === 100) {
+                summaryEmoji = "👑";
+                summaryTitle = "Zirvedesin! Kusursuz Başarı!";
+                summaryDesc = `Harika bir iş çıkardın kanka! <b>${unitName}</b> konusundaki tüm soruları eksiksiz doğru cevaplayarak bu konuyu tamamen fethettin ve kilitledin! 🔥`;
+            } else if (successPercent >= 75) {
+                summaryEmoji = "🎯";
+                summaryTitle = "Harika İlerliyorsun!";
+                summaryDesc = `Çok az eksiğin kalmış, netlerin canavar gibi görünüyor! <b>${unitName}</b> testinde çok iyi bir skor çıkardın. Küçük bir tekrarla yakında burayı da fullersin.`;
+            } else if (successPercent >= 40) {
+                summaryEmoji = "📈";
+                summaryTitle = "Fena Değil, Gelişiyorsun!";
+                summaryDesc = `Temeli atmışsın ama hala dikkat etmen gereken gedikler var kanka. <b>${unitName}</b> testindeki yanlışlarına göz atıp bir tur daha konu analizi yapmalısın.`;
+            } else if (quizCorrectCount === 0 && quizSkippedCount === totalQuestions) {
+                summaryEmoji = "⏩";
+                summaryTitle = "Geri Çekilmek de Bir Stratejidir";
+                summaryDesc = `Tüm soruları pas geçerek risk almamayı tercih ettin. Eksik olduğunu hissettiğin noktaları kapatıp, konuya çalışarak tekrar bu cepheye dön kanka!`;
+            } else {
+                summaryEmoji = "📚";
+                summaryTitle = "Yolun Başındayız, Moral Bozmak Yok!";
+                summaryDesc = `Bu test seni biraz hırpalamış olabilir ama unutma; tarih yenilgilerle değil, düştüğü yerden kalkanlarla yazılır! Yanlış yaptığın soruların doğru şıklarını analiz et ve pes etmeden yeniden dene.`;
+            }
+            
+            container.innerHTML = `
+                <div class="section-title">
+                    <span>Test Tamamlandı!</span>
+                </div>
+                <div class="dashboard-card" style="text-align: center; padding: 35px 20px;">
+                    <span style="font-size: 55px; display: block; margin-bottom: 15px;">${summaryEmoji}</span>
+                    <h3 style="margin-bottom: 10px; color: var(--text-color); font-size: 18px;">${summaryTitle}</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 25px; line-height: 1.5;">${summaryDesc}</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; background: var(--stats-box-bg); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color);">
+                        <div>
+                            <span style="color: var(--secondary-color); font-size: 20px; font-weight: bold; display: block;">${quizCorrectCount}</span>
+                            <span style="font-size: 11px; color: var(--text-muted); font-weight: bold;">Doğru</span>
+                        </div>
+                        <div>
+                            <span style="color: #e74c3c; font-size: 20px; font-weight: bold; display: block;">${quizWrongCount}</span>
+                            <span style="font-size: 11px; color: var(--text-muted); font-weight: bold;">Yanlış</span>
+                        </div>
+                        <div>
+                            <span style="color: var(--text-muted); font-size: 20px; font-weight: bold; display: block;">${quizSkippedCount}</span>
+                            <span style="font-size: 11px; color: var(--text-muted); font-weight: bold;">Pas</span>
+                        </div>
+                        <div>
+                            <span style="color: #f1c40f; font-size: 20px; font-weight: bold; display: block;">+${xpGained}</span>
+                            <span style="font-size: 11px; color: var(--text-muted); font-weight: bold;">Puan</span>
+                        </div>
+                    </div>
+                    
+                    <p style="font-size: 13px; font-weight: bold; margin-bottom: 25px; color: var(--text-color);">
+                        ⏱️ Testi Çözme Süren: <span style="color: var(--secondary-color);">${timeString}</span>
+                    </p>
+                    
+                    <button class="minimal-contact-btn" style="background-color: var(--secondary-color); color: white; padding: 10px 24px; font-size: 13px; border-radius: 25px;" onclick="renderUnits('${currentExam}')">
+                        🎯 Diğer Konulara Geç
+                    </button>
+                </div>
+            `;
+            
+            let progressPercent = Math.round((quizCorrectCount / activeQuizQuestions.length) * 100);
+            let units = examData[currentExam] || [];
+            for(let u of units) {
+                if(u.name === unitName) {
+                    if(progressPercent > u.progress) {
+                        u.progress = progressPercent; 
+                    }
+                }
+            }
+        }
+
+        function updateStatsUI() {
+            const badgeTitle = document.getElementById('user-badge-title');
+            const badgeMeta = document.getElementById('user-badge-meta');
+            
+            let rütbe = "Tarih Çırağı (Seviye 1)";
+            let sonrakiHedef = 200;
+            
+            if (userTotalTp >= 1500) {
+                rütbe = "Tarih Ordinaryüsü (Maksimum Seviye)";
+                sonrakiHedef = userTotalTp;
+            } else if (userTotalTp >= 800) {
+                rütbe = "Tarih Piri (Seviye 4)";
+                sonrakiHedef = 1500;
+            } else if (userTotalTp >= 400) {
+                rütbe = "Tarih Ustası (Seviye 3)";
+                sonrakiHedef = 800; 
+            } else if (userTotalTp >= 200) {
+                rütbe = "Tarih Kalfası (Seviye 2)";
+                sonrakiHedef = 400;
+            }
+            
+            if(badgeTitle) badgeTitle.innerText = rütbe;
+            
+            if(badgeMeta) {
+                if(userTotalTp >= 1500) {
+                    badgeMeta.innerText = `Toplam Puan: ${userTotalTp} TP | Tüm rütbeleri fethettin kanka!`;
+                } else {
+                    let kalanXp = sonrakiHedef - userTotalTp;
+                    badgeMeta.innerText = `Toplam Puan: ${userTotalTp} TP | Bir sonraki rütbeye son ${kalanXp} TP!`;
+                }
+            }
+            
+            const solvedBox = document.getElementById('stat-solved');
+            const accuracyBox = document.getElementById('stat-accuracy');
+            const streakBox = document.getElementById('stat-streak');
+            
+            if(solvedBox) solvedBox.innerText = userTotalSolved;
+            
+            let dogrulukOrani = userTotalSolved > 0 ? Math.round((userTotalCorrect / userTotalSolved) * 100) : 0;
+            if(accuracyBox) accuracyBox.innerText = `%${dogrulukOrani}`;
+            
+            if(streakBox && userTotalSolved > 0) streakBox.innerText = "1 Gün";
+
+            const adviceText = document.getElementById('stats-advice-text');
+            if(adviceText && userTotalSolved > 0) {
+                if(dogrulukOrani >= 80) {
+                    adviceText.innerText = "Muazzam odaklanma! Doğruluk oranın zehir gibi. AYT veya KPSS ünitelerine geçerek çıtayı arşa çıkarabilirsin kanka.";
+                } else if(dogrulukOrani >= 50) {
+                    adviceText.innerText = "Fena değil, sağlam temelin var! Yanlış yaptığın sorularda yeşil yanan şıklara dikkat et, netlerin hemen sabitlenecektir.";
+                } else {
+                    adviceText.innerText = "Biraz daha konu tekrarı yapmaya ne dersin? Acele etmeden, 'Zihin Duvarı' sekmesinden odağını topla ve sakin kafayla tekrar dene.";
+                }
+            }
+        }
+
+        renderUnits('TYT');
+        startCountdown('TYT');
+        checkCookieConsent();
+    
+// === AKILLI SORU HAFIZASI ===
+function getSolvedQuestions(unitName){return JSON.parse(localStorage.getItem('solved_'+unitName)||'[]');}
+function saveSolvedQuestion(unitName,questionText){let arr=getSolvedQuestions(unitName);if(!arr.includes(questionText)){arr.push(questionText);localStorage.setItem('solved_'+unitName,JSON.stringify(arr));}}
+function resetAllProgress(){if(confirm('Tüm çözülen sorular ve ilerleme sıfırlansın mı?')){Object.keys(localStorage).forEach(k=>{if(k.startsWith('solved_')) localStorage.removeItem(k);});alert('İlerleme sıfırlandı.');location.reload();}}
+
+</script>
+</body>
+</html>
